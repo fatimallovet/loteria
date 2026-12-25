@@ -39,6 +39,7 @@ button.b{background:var(--hondo);color:#fff}
 </style>
 <main id="jug">
   <header><h1>Lotería del Niño Dios</h1></header>
+  <style>#jug .pie{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#jug button{touch-action:manipulation}</style>
   <div id="tabla"></div>
   <p id="aviso" role="status"></p>
   <div class="pie"><button class="b" id="limpia">Quitar todos los frijolitos</button><button class="b" id="otra">Otra tabla</button></div>
@@ -203,7 +204,7 @@ const C=[
 ["La Embajadora Yucateca"],
 ["La Chocolatera"],
 ["La Domadora de Máquinas"],
-["El Brazo Largo"]
+["La Extra Larga"]
 ];
 const $=i=>document.getElementById(i);
 const lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
@@ -237,7 +238,7 @@ const pintaJ=()=>{
 };
 $("tabla").onclick=e=>{const b=e.target.closest("button");if(b){const i=+b.dataset.i;J.m[i]=!J.m[i];pintaJ();$("tabla").children[i].focus();if(!faltan(J.m))setTimeout(()=>festeja(tablaDe(J.n),"¡Llenaste tu tabla! ¡Grítalo fuerte!","Ver mi tabla"),350)}};
 dosVeces("limpia",()=>{J.m.fill(false);pintaJ()});
-dosVeces("otra",()=>{J=nueva();pintaJ()});
+dosVeces("otra",()=>{J=nueva();pintaJ();scrollTo(0,0)});
 pintaJ();
 }
 </script>
